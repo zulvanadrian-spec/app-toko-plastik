@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\PenjualanController;
+use App\Http\Controllers\PengeluaranController;
 use Illuminate\Support\Facades\Route;
 use App\Models\Penjualan;
 use App\Models\Pengeluaran;
@@ -20,3 +21,6 @@ Route::get('/', function () {
 
 Route::get('/penjualan', [PenjualanController::class, 'index']);
 Route::post('/penjualan', [PenjualanController::class, 'store']);
+
+Route::get('/pengeluaran', [PengeluaranController::class, 'index']);
+Route::post('/pengeluaran', [PengeluaranController::class, 'store']);
