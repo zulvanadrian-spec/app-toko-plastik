@@ -58,7 +58,7 @@
                     <p class="text-[11px] text-slate-400">Lihat stok barang</p>
                 </div>
             </a>
-            <a href="{{ url('/laporan') }}" class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-center gap-3 active:scale-95 transition">
+            <a href="{{ url('/piutang') }}" class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-center gap-3 active:scale-95 transition">
                 <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
                     <i data-lucide="file-text" class="w-5 h-5"></i>
                 </div>
