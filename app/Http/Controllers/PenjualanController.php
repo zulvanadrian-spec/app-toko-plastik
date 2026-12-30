@@ -7,18 +7,14 @@ use App\Models\Penjualan;
 
 class PenjualanController extends Controller
 {
-    // Menampilkan halaman form catat penjualan
     public function index()
     {
         return view('penjualan');
     }
 
-    // Menyimpan data penjualan ke database
     public function store(Request $request)
     {
-        // Buang semua titik (.) supaya "50.000" jadi "50000"
         $totalHargaBersih = str_replace('.', '', $request->total_harga);
-
         $request->merge(['total_harga' => $totalHargaBersih]);
 
         $request->validate([

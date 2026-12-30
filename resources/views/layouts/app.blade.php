@@ -14,18 +14,18 @@
         body { font-family: 'Inter', sans-serif; }
     </style>
 </head>
-<body class="bg-slate-200 text-slate-900">
+<body class="bg-slate-200 text-slate-900 overflow-x-hidden">
 
-    <!-- Container Mobile-First (otomatis di tengah kalau dibuka di laptop) -->
-    <div class="max-w-md mx-auto min-h-screen bg-[#F4F6F9] relative shadow-2xl pb-24 flex flex-col">
+    <!-- Container Mobile-First: w-full di HP, maksimal max-w-md & di tengah saat dibuka di laptop -->
+    <div class="w-full max-w-md mx-auto min-h-screen bg-[#F4F6F9] relative shadow-2xl pb-24 flex flex-col overflow-x-hidden">
         
-        <!-- Isi Halaman (akan diganti otomatis oleh tiap view) -->
-        <main class="flex-1">
+        <!-- Isi Halaman -->
+        <main class="flex-1 w-full">
             @yield('content')
         </main>
 
         <!-- Bottom Navigation Bar -->
-        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white border-t border-slate-200 px-6 py-3 flex justify-between items-center z-50">
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white border-t border-slate-200 px-4 py-3 flex justify-between items-center z-50">
             <a href="{{ url('/') }}" class="flex flex-col items-center gap-1 {{ request()->is('/') ? 'text-[#1B2A4A] font-semibold' : 'text-slate-400' }}">
                 <i data-lucide="home" class="w-5 h-5"></i>
                 <span class="text-[11px]">Beranda</span>
@@ -49,7 +49,6 @@
         </nav>
 
     </div>
-
     <script>
         lucide.createIcons();
     </script>
