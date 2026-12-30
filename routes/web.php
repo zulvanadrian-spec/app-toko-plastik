@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\PengeluaranController;
+use App\Http\Controllers\PiutangController;
 use Illuminate\Support\Facades\Route;
 use App\Models\Penjualan;
 use App\Models\Pengeluaran;
@@ -24,3 +25,7 @@ Route::post('/penjualan', [PenjualanController::class, 'store']);
 
 Route::get('/pengeluaran', [PengeluaranController::class, 'index']);
 Route::post('/pengeluaran', [PengeluaranController::class, 'store']);
+
+Route::get('/piutang', [PiutangController::class, 'index']);
+Route::post('/piutang', [PiutangController::class, 'store']);
+Route::post('/piutang/{id}/bayar', [PiutangController::class, 'bayar']);
