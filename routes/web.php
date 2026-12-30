@@ -1,0 +1,22 @@
+<?php
+
+use App\Http\Controllers\PenjualanController;
+use Illuminate\Support\Facades\Route;
+use App\Models\Penjualan;
+use App\Models\Pengeluaran;
+use App\Models\Piutang;
+
+Route::get('/', function () {
+    $hariIni = date('Y-m-d');
+
+    $omzetHariIni = Penjualan::whereDate('tanggal', $hariIni)->sum('total_harga');
+    $pengeluaranHariIni = Pengeluaran::whereDate('tanggal', $hariIni)->sum('nominal');
+    $totalPiutang = Piutang::where('status', 'belum_lunas')->sum('jumlah_hutang')
+                    - Piutang::where('status', 'belum_lunas')->sum('sudah_dibayar');
+    $transaksiTerbaru = Penjualan::latest()->take(5)->get();
+
+    return view('home', compact('omzetHariIni', 'pengeluaranHariIni', 'totalPiutang', 'transaksiTerbaru'));
+});
+
+Route::get('/penjualan', [PenjualanController::class, 'index']);
+Route::post('/penjualan', [PenjualanController::class, 'store']);
