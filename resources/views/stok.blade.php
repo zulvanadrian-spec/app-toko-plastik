@@ -138,6 +138,28 @@
                             + Restok
                         </button>
                     </form>
+
+                    <div class="flex items-center gap-2 pt-2 border-t border-slate-100 mt-2">
+                        <button type="button"
+                            onclick="bukaModalEdit({{ $item->id }}, '{{ addslashes($item->nama_barang) }}', '{{ addslashes($item->satuan) }}', {{ $item->harga_beli }}, {{ $item->harga_jual }}, {{ $item->stok }})"
+                            class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-blue-50 text-blue-700 text-xs font-semibold active:scale-95 transition">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            Edit
+                        </button>
+
+                        <form action="{{ url('/stok/' . $item->id) }}" method="POST"
+                            onsubmit="return confirm('Yakin mau hapus barang {{ addslashes($item->nama_barang) }}?')"
+                            class="flex-1">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit"
+                                class="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-semibold active:scale-95 transition">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                Hapus
+                            </button>
+                        </form>
+                    </div>
+
                 </div>
             @empty
                 <div class="bg-white rounded-2xl p-6 text-center border border-slate-100 text-slate-400 text-sm">
@@ -176,4 +198,116 @@
         inputBeli.addEventListener('input', () => { formatRupiah(inputBeli); hitungUntung(); });
         inputJual.addEventListener('input', () => { formatRupiah(inputJual); hitungUntung(); });
     </script>
+
+    <!-- Modal Edit Barang -->
+    <!-- Modal Edit Barang -->
+    <div id="modalEdit" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+        <div class="bg-white w-full max-w-sm rounded-2xl p-5 space-y-4 shadow-xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-[#1B2A4A]">Edit Barang</h3>
+                <button type="button" onclick="tutupModalEdit()" class="text-slate-400 hover:text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="formEdit" method="POST" class="space-y-3">
+                @csrf
+                @method('PUT')
+
+                <div>
+                    <label class="text-xs font-semibold text-slate-600 mb-1 block">Nama Barang</label>
+                    <input type="text" id="edit_nama" name="nama_barang" required
+                        class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs font-semibold text-slate-600 mb-1 block">Satuan</label>
+                        <select id="edit_satuan" name="satuan" required
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]">
+                            <option value="pcs">pcs</option>
+                            <option value="pack">pack</option>
+                            <option value="bal">bal</option>
+                            <option value="dus">dus</option>
+                            <option value="kg">kg</option>
+                            <option value="ikat">ikat</option>
+                            <option value="roll">roll</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs font-semibold text-slate-600 mb-1 block">Sisa Stok</label>
+                        <input type="number" id="edit_stok" name="stok" required min="0"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs font-semibold text-slate-600 mb-1 block">Harga Beli (Modal)</label>
+                        <input type="text" inputmode="numeric" id="edit_harga_beli_display" required
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]">
+                        <input type="hidden" id="edit_harga_beli" name="harga_beli">
+                    </div>
+                    <div>
+                        <label class="text-xs font-semibold text-slate-600 mb-1 block">Harga Jual</label>
+                        <input type="text" inputmode="numeric" id="edit_harga_jual_display" required
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B2A4A]">
+                        <input type="hidden" id="edit_harga_jual" name="harga_jual">
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-[#1B2A4A] text-white text-sm font-bold py-2.5 rounded-xl active:scale-95 transition">
+                    Simpan Perubahan
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function formatRibuan(angka) {
+            const numberString = angka.toString().replace(/\D/g, '');
+            if (!numberString) return '';
+            return parseInt(numberString, 10).toLocaleString('id-ID');
+        }
+
+        function setupInputRupiah(displayId, hiddenId) {
+            const displayEl = document.getElementById(displayId);
+            const hiddenEl = document.getElementById(hiddenId);
+
+            displayEl.addEventListener('input', function () {
+                const raw = this.value.replace(/\D/g, '');
+                hiddenEl.value = raw;
+                this.value = raw ? parseInt(raw, 10).toLocaleString('id-ID') : '';
+            });
+        }
+
+        setupInputRupiah('edit_harga_beli_display', 'edit_harga_beli');
+        setupInputRupiah('edit_harga_jual_display', 'edit_harga_jual');
+
+        function bukaModalEdit(id, nama, satuan, hargaBeli, hargaJual, stok) {
+            document.getElementById('formEdit').action = '/stok/' + id;
+            document.getElementById('edit_nama').value = nama;
+            document.getElementById('edit_satuan').value = satuan;
+            document.getElementById('edit_stok').value = stok;
+
+            // Format otomatis saat modal dibuka
+            document.getElementById('edit_harga_beli').value = hargaBeli;
+            document.getElementById('edit_harga_beli_display').value = formatRibuan(hargaBeli);
+
+            document.getElementById('edit_harga_jual').value = hargaJual;
+            document.getElementById('edit_harga_jual_display').value = formatRibuan(hargaJual);
+
+            const modal = document.getElementById('modalEdit');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function tutupModalEdit() {
+            const modal = document.getElementById('modalEdit');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+
 @endsection
