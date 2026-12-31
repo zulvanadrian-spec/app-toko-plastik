@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\BarangController;
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Models\Penjualan;
 use App\Models\Barang;
@@ -24,27 +25,51 @@ Route::get('/', function () {
         ->take(5)
         ->get();
 
+    // Data Grafik 7 Hari Terakhir
+    $labels7Hari = [];
+    $omzet7Hari = [];
+    $untung7Hari = [];
+
+    for ($i = 6; $i >= 0; $i--) {
+        $tgl = Carbon::today()->subDays($i);
+        $labels7Hari[] = $tgl->locale('id')->translatedFormat('D');
+
+        $trxHari = Penjualan::whereDate('tanggal', $tgl->toDateString());
+        $omzet7Hari[] = (int) (clone $trxHari)->sum('total_harga');
+        $untung7Hari[] = (int) (clone $trxHari)->sum('keuntungan');
+    }
+
     return view('home', compact(
-        'penjualanHariIni',
         'untungHariIni',
+        'penjualanHariIni',
         'untungBulanIni',
         'stokMenipis',
-        'transaksiTerbaru'
+        'transaksiTerbaru',
+        'labels7Hari',
+        'omzet7Hari',
+        'untung7Hari'
     ));
 });
 
-// Penjualan
-Route::get('/penjualan', [PenjualanController::class, 'index']);
-Route::post('/penjualan', [PenjualanController::class, 'store']);
+// Authentication
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Stok barang
-Route::get('/stok', [BarangController::class, 'index']);
-Route::post('/stok', [BarangController::class, 'store']);
-Route::post('/stok/{id}/restok', [BarangController::class, 'restok']);
+Route::middleware('auth')->group(function () {
 
-// Riwayat
-Route::get('/riwayat', [PenjualanController::class, 'riwayat']);
+    Route::get('/penjualan', [PenjualanController::class, 'index']);
+    Route::post('/penjualan', [PenjualanController::class, 'store']);
 
-// Edit Stok
-Route::put('/stok/{id}', [BarangController::class, 'update']);
-Route::delete('/stok/{id}', [BarangController::class, 'destroy']);
+    // Stok barang
+    Route::get('/stok', [BarangController::class, 'index']);
+    Route::post('/stok', [BarangController::class, 'store']);
+    Route::post('/stok/{id}/restok', [BarangController::class, 'restok']);
+
+    // Riwayat
+    Route::get('/riwayat', [PenjualanController::class, 'riwayat']);
+
+    // Edit Stok
+    Route::put('/stok/{id}', [BarangController::class, 'update']);
+    Route::delete('/stok/{id}', [BarangController::class, 'destroy']);
+});
