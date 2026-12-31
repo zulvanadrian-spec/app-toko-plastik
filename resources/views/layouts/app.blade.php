@@ -31,7 +31,7 @@
 
         <!-- Bottom Navigation Bar -->
         <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 max-w-md mx-auto">
-            <div class="grid grid-cols-3 h-16">
+            <div class="grid grid-cols-4 h-16">
                 <!-- Beranda -->
                 <a href="{{ url('/') }}"
                     class="flex flex-col items-center justify-center gap-1 transition {{ request()->is('/') ? 'text-[#1B2A4A] font-bold' : 'text-slate-400 hover:text-slate-600' }}">
@@ -52,9 +52,18 @@
                     <i data-lucide="package" class="w-5 h-5"></i>
                     <span class="text-[11px]">Stok</span>
                 </a>
+
+                <!-- Logout -->
+                <form action="{{ route('logout') }}" method="POST" onsubmit="return confirm('Yakin mau keluar dari akun?')" class="w-full h-full">
+                    @csrf
+                    <button type="submit"
+                        class="w-full h-full flex flex-col items-center justify-center gap-1 text-rose-500 hover:text-rose-600 transition">
+                        <i data-lucide="log-out" class="w-5 h-5"></i>
+                        <span class="text-[11px] font-medium">Keluar</span>
+                    </button>
+                </form>
             </div>
         </nav>
-
     </div>
     <script>
         lucide.createIcons();

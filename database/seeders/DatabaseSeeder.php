@@ -12,11 +12,24 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
+        \App\Models\User::updateOrCreate(
+            ['username' => 'owner'],
+            [
+                'name' => 'Pemilik Toko',
+                'email' => 'owner@tokoplastik.local',
+                'role' => 'owner',
+                'password' => \Illuminate\Support\Facades\Hash::make('owner123'),
+            ]
+        );
 
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        \App\Models\User::updateOrCreate(
+            ['username' => 'karyawan'],
+            [
+                'name' => 'Karyawan',
+                'email' => 'karyawan@tokoplastik.local',
+                'role' => 'karyawan',
+                'password' => \Illuminate\Support\Facades\Hash::make('karyawan123'),
+            ]
+        );
     }
 }
