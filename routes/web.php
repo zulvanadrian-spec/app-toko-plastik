@@ -41,3 +41,6 @@ Route::post('/penjualan', [PenjualanController::class, 'store']);
 Route::get('/stok', [BarangController::class, 'index']);
 Route::post('/stok', [BarangController::class, 'store']);
 Route::post('/stok/{id}/restok', [BarangController::class, 'restok']);
+
+// Riwayat
+Route::get('/riwayat', [PenjualanController::class, 'riwayat']);

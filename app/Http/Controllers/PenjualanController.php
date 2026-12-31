@@ -53,4 +53,37 @@ class PenjualanController extends Controller
         ($barang->satuan ?? 'pcs') . '! Sisa stok: ' . 
         $barang->stok . ' (Untung: Rp ' . number_format($keuntungan, 0, ',', '.') . ')');
     }
+
+    // Riwayat
+    public function riwayat(Request $request)
+{
+    $tanggal = $request->input('tanggal');
+    $bulan = $request->input('bulan', date('Y-m'));
+
+    $query = Penjualan::with('barang')->whereNotNull('barang_id');
+
+    if ($tanggal) {
+        $query->whereDate('tanggal', $tanggal);
+    } elseif ($bulan) {
+        $tahunBulan = explode('-', $bulan);
+        if (count($tahunBulan) === 2) {
+            $query->whereYear('tanggal', $tahunBulan[0])
+                  ->whereMonth('tanggal', $tahunBulan[1]);
+        }
+    }
+
+    $riwayat = $query->orderBy('tanggal', 'desc')->orderBy('id', 'desc')->get();
+    $totalOmzet = $riwayat->sum('total_harga');
+    $totalModal = $riwayat->sum('total_modal');
+    $totalUntung = $riwayat->sum('keuntungan');
+
+    return view('riwayat', compact(
+        'riwayat',
+        'totalOmzet',
+        'totalModal',
+        'totalUntung',
+        'tanggal',
+        'bulan'
+    ));
+}
 }
