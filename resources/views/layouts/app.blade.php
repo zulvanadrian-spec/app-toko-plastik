@@ -59,11 +59,20 @@
                     <i data-lucide="history" class="w-5 h-5"></i>
                     <span>Riwayat Penjualan</span>
                 </a>
+
+                @if (auth()->user()->role === 'owner')
+                    <a href="{{ url('/akun') }}"
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition {{ request()->is('akun*') ? 'bg-white/15 text-white font-semibold' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                        <span>Kelola Akun</span>
+                    </a>
+                @endif
             </nav>
 
             <!-- Tombol Logout Desktop -->
             <div class="p-4 border-t border-white/10">
-                <form action="{{ route('logout') }}" method="POST" onsubmit="return confirm('Yakin mau keluar dari akun?')">
+                <form action="{{ route('logout') }}" method="POST"
+                    onsubmit="return confirm('Yakin mau keluar dari akun?')">
                     @csrf
                     <button type="submit"
                         class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-rose-300 hover:bg-rose-500/20 hover:text-rose-200 transition">
@@ -75,8 +84,8 @@
         </aside>
 
         <!-- Konten Utama -->
-        <!-- Di HP: max-w-md mx-auto & pb-20 (buat bottom nav). Di Desktop: md:ml-64 md:max-w-none md:pb-8 -->
-        <main class="flex-1 w-full max-w-md mx-auto bg-slate-50 min-h-screen pb-20 md:ml-64 md:max-w-none md:pb-8 md:bg-slate-100">
+        <main
+            class="flex-1 w-full max-w-md mx-auto bg-slate-50 min-h-screen pb-20 md:ml-64 md:max-w-none md:pb-8 md:bg-slate-100">
             <div class="md:max-w-6xl md:mx-auto md:px-8 md:py-6">
                 @yield('content')
             </div>
@@ -110,7 +119,8 @@
                 <span class="text-[10px]">Riwayat</span>
             </a>
 
-            <form action="{{ route('logout') }}" method="POST" onsubmit="return confirm('Yakin mau keluar dari akun?')" class="w-full h-full">
+            <form action="{{ route('logout') }}" method="POST" onsubmit="return confirm('Yakin mau keluar dari akun?')"
+                class="w-full h-full">
                 @csrf
                 <button type="submit"
                     class="w-full h-full flex flex-col items-center justify-center gap-1 text-rose-500 hover:text-rose-600 transition">

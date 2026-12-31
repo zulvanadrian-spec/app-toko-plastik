@@ -106,51 +106,71 @@
                         </div>
                         <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 shrink-0"></i>
                     </a>
+
+                    @if (auth()->user()->role === 'owner')
+                        <a href="{{ url('/akun') }}"
+                            class="md:hidden bg-white rounded-2xl p-4 border border-slate-100 shadow-sm flex items-center justify-between hover:border-amber-200 active:scale-[0.98] transition">
+                            <div class="flex items-center gap-3.5">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                                    <i data-lucide="users" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm text-[#1B2A4A]">Kelola Akun</p>
+                                    <p class="text-[11px] text-slate-500">Tambah, edit & reset sandi karyawan</p>
+                                </div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 shrink-0"></i>
+                        </a>
+                    @endif
+
+                </div>
+                <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 shrink-0"></i>
+                </a>
+            </div>
+
+            <!-- Transaksi Terbaru (2 kolom di desktop biar lega) -->
+            <div class="space-y-3 lg:col-span-2">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold text-[#1B2A4A]">Transaksi Terbaru</h3>
+                    <a href="{{ url('/riwayat') }}" class="text-xs font-semibold text-blue-600 hover:underline">Lihat
+                        Semua →</a>
                 </div>
 
-                <!-- Transaksi Terbaru (2 kolom di desktop biar lega) -->
-                <div class="space-y-3 lg:col-span-2">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-sm font-bold text-[#1B2A4A]">Transaksi Terbaru</h3>
-                        <a href="{{ url('/riwayat') }}" class="text-xs font-semibold text-blue-600 hover:underline">Lihat
-                            Semua →</a>
-                    </div>
-
-                    <div class="space-y-2.5">
-                        @forelse ($transaksiTerbaru as $trx)
-                                                <div
-                                                    class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm flex items-center justify-between">
-                                                    <div>
-                                                        <p class="font-bold text-sm text-[#1B2A4A]">
-                                                            {{ $trx->barang->nama_barang ?? '-' }}
-                                                            <span class="text-slate-400 font-normal">({{ $trx->qty }} pcs)</span>
-                                                        </p>
-                                                        <p class="text-[11px] text-slate-500 mt-0.5">
-                                                            {{ $trx->nama_pelanggan ?? 'Umum' }} • {{
-                                                            \Carbon\Carbon::parse($trx->tanggal)->translatedFormat('d M Y') }} • {{
-                                                            ucfirst($trx->metode_pembayaran ?? 'Tunai') }}
-                                                        </p>
-                                                    </div>
-                                                    <div class="text-right">
-                                                        <p class="font-bold text-sm text-[#1B2A4A]">Rp {{ number_format(
-                                $trx->total_harga,
-                                0,
-                                ',',
-                                '.'
-                            ) }}</p>
-                                                        <p class="text-[11px] font-semibold text-emerald-600">+Rp {{
-                                                            number_format($trx->keuntungan, 0, ',', '.') }}</p>
-                                                    </div>
-                                                </div>
-                        @empty
-                            <div
-                                class="bg-white rounded-2xl p-6 text-center text-sm text-slate-400 border border-slate-100">
-                                Belum ada transaksi hari ini.
-                            </div>
-                        @endforelse
-                    </div>
+                <div class="space-y-2.5">
+                    @forelse ($transaksiTerbaru as $trx)
+                                        <div
+                                            class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm flex items-center justify-between">
+                                            <div>
+                                                <p class="font-bold text-sm text-[#1B2A4A]">
+                                                    {{ $trx->barang->nama_barang ?? '-' }}
+                                                    <span class="text-slate-400 font-normal">({{ $trx->qty }} pcs)</span>
+                                                </p>
+                                                <p class="text-[11px] text-slate-500 mt-0.5">
+                                                    {{ $trx->nama_pelanggan ?? 'Umum' }} • {{
+                                                    \Carbon\Carbon::parse($trx->tanggal)->translatedFormat('d M Y') }} • {{
+                                                    ucfirst($trx->metode_pembayaran ?? 'Tunai') }}
+                                                </p>
+                                            </div>
+                                            <div class="text-right">
+                                                <p class="font-bold text-sm text-[#1B2A4A]">Rp {{ number_format(
+                            $trx->total_harga,
+                            0,
+                            ',',
+                            '.'
+                        ) }}</p>
+                                                <p class="text-[11px] font-semibold text-emerald-600">+Rp {{
+                                                    number_format($trx->keuntungan, 0, ',', '.') }}</p>
+                                            </div>
+                                        </div>
+                    @empty
+                        <div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-400 border border-slate-100">
+                            Belum ada transaksi hari ini.
+                        </div>
+                    @endforelse
                 </div>
             </div>
+        </div>
         </div>
 
         @if (auth()->user()->role === 'owner')

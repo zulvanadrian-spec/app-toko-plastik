@@ -3,6 +3,7 @@
 use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Models\Penjualan;
 use App\Models\Barang;
@@ -75,4 +76,10 @@ Route::middleware('auth')->group(function () {
 
     // Riwayat
     Route::get('/riwayat', [PenjualanController::class, 'riwayat']);
+
+    // Kelola Akun (Khusus Owner)
+    Route::get('/akun', [UserController::class, 'index'])->name('akun.index');
+    Route::post('/akun', [UserController::class, 'store'])->name('akun.store');
+    Route::put('/akun/{id}', [UserController::class, 'update'])->name('akun.update');
+    Route::delete('/akun/{id}', [UserController::class, 'destroy'])->name('akun.destroy');
 });
