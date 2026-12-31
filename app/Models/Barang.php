@@ -8,4 +8,16 @@ use Illuminate\Database\Eloquent\Model;
 class Barang extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'nama_barang',
+        'harga_beli',
+        'harga_jual',
+        'stok',
+        'satuan',
+    ];
+
+    public function penjualans()
+    {
+        return $this->hasMany(Penjualan::class);
+    }
 }
