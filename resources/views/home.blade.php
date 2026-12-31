@@ -93,7 +93,9 @@
         <div class="space-y-3">
             <div class="flex items-center justify-between">
                 <h3 class="text-sm font-bold text-[#1B2A4A]">Transaksi Terbaru</h3>
-                <span class="text-[11px] text-slate-400">5 terakhir</span>
+                <a href="{{ url('/riwayat') }}" class="text-xs font-semibold text-blue-600 hover:underline">
+                    Lihat Semua →
+                </a>
             </div>
 
             <div class="space-y-2.5">
