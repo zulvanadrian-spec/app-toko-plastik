@@ -44,3 +44,7 @@ Route::post('/stok/{id}/restok', [BarangController::class, 'restok']);
 
 // Riwayat
 Route::get('/riwayat', [PenjualanController::class, 'riwayat']);
+
+// Edit Stok
+Route::put('/stok/{id}', [BarangController::class, 'update']);
+Route::delete('/stok/{id}', [BarangController::class, 'destroy']);
