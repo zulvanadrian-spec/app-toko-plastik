@@ -4,13 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Toko Plastik Jaya</title>
+    <title>PlasKas - Pembukuan Toko Plastik</title>
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Font Inter biar rapi kayak Figma -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Favicon Tab Browser -->
+    <link rel="icon" type="image/png" href="{{ asset('images/icon-plaskas.png') }}">
+
+    <!-- Ikon saat di-Add to Home Screen di iPhone/Android -->
+    <link rel="apple-touch-icon" href="{{ asset('images/icon-plaskas.png') }}">
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
+    <meta name="theme-color" content="#1B2A4A">
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -24,14 +31,13 @@
         <!-- Sidebar Desktop (Muncul di md: ke atas, sembunyi di HP) -->
         <aside class="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 bg-[#1B2A4A] text-white z-40">
             <!-- Logo / Judul Toko -->
-            <div class="px-6 py-5 border-b border-white/10 flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
-                    <i data-lucide="store" class="w-5 h-5 text-emerald-400"></i>
+            <div class="px-5 py-4 border-b border-white/10">
+                <div class="bg-white rounded-xl px-4 py-2.5 flex items-center justify-center shadow-sm">
+                    <img src="{{ asset('images/logo-plaskas.png') }}" alt="PlasKas" class="h-10 w-auto object-contain">
                 </div>
-                <div>
-                    <h1 class="font-bold text-base leading-tight">Toko Plastik</h1>
-                    <p class="text-[11px] text-slate-300 capitalize">{{ auth()->user()->role }}</p>
-                </div>
+                <p class="text-[11px] text-slate-300 capitalize mt-2 text-center">
+                    Login sebagai {{ auth()->user()->role }}
+                </p>
             </div>
 
             <!-- Menu Navigasi Desktop -->

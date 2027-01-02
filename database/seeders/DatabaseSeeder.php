@@ -15,8 +15,8 @@ class DatabaseSeeder extends Seeder
         \App\Models\User::updateOrCreate(
             ['username' => 'owner'],
             [
-                'name' => 'Pemilik Toko',
-                'email' => 'owner@tokoplastik.local',
+                'name' => 'Owner',
+                'email' => 'tokozulvan3@gmail.com',
                 'role' => 'owner',
                 'password' => \Illuminate\Support\Facades\Hash::make('owner123'),
             ]
